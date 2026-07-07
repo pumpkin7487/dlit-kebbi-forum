@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宏國德霖科技大學 | 凱比機器人學生互動討論區</title>
+    <meta name="description" content="專為宏國德霖科大大學部學生設計的凱比機器人（Kebbi Air）創意應用與對話討論平台。包含 AI 科技感文字雲、對話分享與實作想法交流。">
+    <meta name="keywords" content="宏國德霖科技大學, 德霖科大, DLIT, 凱比機器人, Kebbi, AI機器人, 機器人論壇, 文字雲, STEAM教育">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="tech-grid-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-robot logo-icon"></i>
+                    <div class="logo-pulse"></div>
+                </div>
+                <div class="logo-text">
+                    <span class="college-tag">HDUT • 電腦與通訊工程系</span>
+                    <h1>凱比機器人應用討論區</h1>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill">
+                    <i class="fa-solid fa-message text-orange"></i>
+                    <span>留言總數: <strong id="total-posts-count">0</strong></span>
+                </div>
+                <div class="stat-pill">
+                    <i class="fa-solid fa-language text-blue"></i>
+                    <span>主要語系: <strong id="top-lang-tag">ZH</strong></span>
+                </div>
+                <div class="stat-pill">
+                    <i class="fa-solid fa-chart-simple text-cyan"></i>
+                    <span>文字雲詞彙: <strong id="unique-words-count">0</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-card glass-panel">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fa-solid fa-bolt"></i> AI 驅動創意思考</div>
+                <h2>探索 Kebbi 機器人無限可能</h2>
+                <p>歡迎來到宏國德霖科技大學的 AI 機器人社群！在這裡，你可以發表對凱比機器人在 STEAM 程式教育、智慧導覽、長照陪伴或防疫應用上的創新想法，分享你今天和 Kebbi 的對話，不論是中文 🇹🇼、英文 🇺🇸 還是日文 🇯🇵，我們將把大家的對話轉化為極具科技感的互動文字雲！</p>
+                <div class="hero-actions">
+                    <a href="#post-form-section" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> 分享我的對話</a>
+                    <a href="#wordcloud-section" class="btn btn-outline"><i class="fa-solid fa-cloud"></i> 查看即時文字雲</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <img src="assets/images/kebbi_hero.png" alt="可愛凱比機器人在德霖科大AI實驗室" class="hero-img">
+                <div class="hero-img-border"></div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Panel: Input Form & Guide -->
+            <div class="dashboard-sidebar">
+                <!-- Submit Section -->
+                <div class="glass-panel input-card" id="post-form-section">
+                    <h3 class="panel-title"><i class="fa-solid fa-paper-plane text-orange"></i> 新增對話分享</h3>
+                    <form id="post-form">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="student-name">姓名 / 暱稱</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="student-name" placeholder="例如：德霖小通" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-dept">就讀系所</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <select id="student-dept">
+                                        <option value="電通系">電腦與通訊工程系</option>
+                                        <option value="資工系">資訊工程系</option>
+                                        <option value="企管系">企業管理系</option>
+                                        <option value="應用外語系">應用外語系</option>
+                                        <option value="機械系">機械工程系</option>
+                                        <option value="其他">其他系所</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-idea-category">凱比應用領域</label>
+                            <div class="category-selector">
+                                <label class="cat-radio-label">
+                                    <input type="radio" name="idea-category" value="STEAM教育" checked>
+                                    <span class="cat-pill"><i class="fa-solid fa-cubes"></i> STEAM教育</span>
+                                </label>
+                                <label class="cat-radio-label">
+                                    <input type="radio" name="idea-category" value="陪伴照護">
+                                    <span class="cat-pill"><i class="fa-solid fa-heart-pulse"></i> 陪伴照護</span>
+                                </label>
+                                <label class="cat-radio-label">
+                                    <input type="radio" name="idea-category" value="商業服務">
+                                    <span class="cat-pill"><i class="fa-solid fa-briefcase"></i> 商業服務</span>
+                                </label>
+                                <label class="cat-radio-label">
+                                    <input type="radio" name="idea-category" value="語音助理">
+                                    <span class="cat-pill"><i class="fa-solid fa-keyboard"></i> 語音助理</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-lang">對話語言</label>
+                            <div class="lang-selector">
+                                <label class="lang-radio-label">
+                                    <input type="radio" name="post-lang" value="zh" checked>
+                                    <span class="lang-pill">🇹🇼 中文</span>
+                                </label>
+                                <label class="lang-radio-label">
+                                    <input type="radio" name="post-lang" value="en">
+                                    <span class="lang-pill">🇺🇸 English</span>
+                                </label>
+                                <label class="lang-radio-label">
+                                    <input type="radio" name="post-lang" value="ja">
+                                    <span class="lang-pill">🇯🇵 日本語</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-content">今天跟 Kebbi 說了什麼話？（或想對牠進行什麼應用開發）</label>
+                            <textarea id="post-content" rows="4" placeholder="輸入你想分享的對話或創意想法... (系統會自動將文字解析，繪製成高科技文字雲！)" required></textarea>
+                            <div class="textarea-footer">
+                                <span id="char-counter">0 / 200</span>
+                                <span class="tip-text"><i class="fa-solid fa-lightbulb"></i> 支援中、英、日混寫喔！</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit btn-block">
+                            <i class="fa-solid fa-circle-plus"></i> 送出對話，更新文字雲
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Showcase Widget -->
+                <div class="glass-panel info-card">
+                    <div class="info-header">
+                        <img src="assets/images/kebbi_steam.png" alt="Kebbi Coding" class="info-avatar">
+                        <div>
+                            <h4>Kebbi 智慧機器人規格</h4>
+                            <p class="subtitle">AI & STEAM 開發專屬夥伴</p>
+                        </div>
+                    </div>
+                    <ul class="spec-list">
+                        <li><span class="label">自由度</span><span class="val">12 個伺服馬達 (手部、頭部)</span></li>
+                        <li><span class="label">感知系統</span><span class="val">人臉/物品辨識, 3D 感應, 觸控</span></li>
+                        <li><span class="label">開發支援</span><span class="val">Scratch 圖形化程式, Python/JS API</span></li>
+                        <li><span class="label">互動語音</span><span class="val">中英日語音辨識、自然對話 AI</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Panel: High-Tech Word Cloud Canvas & Controls -->
+            <div class="dashboard-content">
+                <div class="glass-panel cloud-container-panel" id="wordcloud-section">
+                    <div class="panel-header">
+                        <div class="panel-header-title">
+                            <i class="fa-solid fa-cloud-sun-rain text-cyan icon-spin"></i>
+                            <h3>科大 AI 互動文字雲</h3>
+                        </div>
+                        <div class="cloud-controls">
+                            <div class="filter-group">
+                                <button class="filter-btn active" data-lang="all">全部</button>
+                                <button class="filter-btn" data-lang="zh">中文</button>
+                                <button class="filter-btn" data-lang="en">英文</button>
+                                <button class="filter-btn" data-lang="ja">日文</button>
+                            </div>
+                            <button id="btn-reset-cloud" class="control-icon-btn" title="重新繪製文字雲">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </button>
+                            <button id="btn-download-cloud" class="control-icon-btn" title="下載文字雲圖片">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-wrapper">
+                        <!-- Neon Cyberpunk Border Canvas -->
+                        <canvas id="wordcloud-canvas" width="800" height="420"></canvas>
+                        <div id="canvas-loading" class="canvas-overlay hide">
+                            <div class="spinner"></div>
+                            <span>正在計算阿基米德螺旋線...</span>
+                        </div>
+                        <div id="cloud-tooltip" class="cloud-tooltip hide"></div>
+                    </div>
+
+                    <!-- Cloud Statistics Box -->
+                    <div class="cloud-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-title">熱門詞彙 Top 5</span>
+                            <div class="top-words-list" id="top-words-container">
+                                <!-- Top words injected by JS -->
+                            </div>
+                        </div>
+                        <div class="stat-box flex-center-between">
+                            <div>
+                                <span class="stat-title">互動說明</span>
+                                <p class="stat-desc">點擊文字雲中的單字，可以篩選出含有該字詞的學生留言！再次點擊或按下「清除篩選」即可恢復。</p>
+                            </div>
+                            <button id="btn-clear-filter" class="btn btn-sm btn-outline hide">
+                                <i class="fa-solid fa-filter-circle-xmark"></i> 清除篩選
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discussion Board Posts Section -->
+        <section class="posts-section">
+            <div class="section-title-wrapper">
+                <div class="title-left">
+                    <i class="fa-solid fa-comments text-orange"></i>
+                    <h2>德霖科大學生討論看板</h2>
+                </div>
+                <div class="title-right">
+                    <span id="filter-status-text" class="filter-status-text">顯示所有留言</span>
+                </div>
+            </div>
+            
+            <div class="posts-grid" id="posts-container">
+                <!-- Posts injected by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="posts-empty-state" class="empty-state hide">
+                <i class="fa-solid fa-folder-open"></i>
+                <p>目前沒有符合條件的對話留言，快來搶先留言吧！</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-bottom">
+        <div class="footer-container">
+            <p>© 2026 宏國德霖科技大學 電腦與通訊工程系 - AI 機器人實作課程專案</p>
+            <p class="footer-subtext">Powered by Nuwa Kebbi Robot SDK & AI Word Cloud Engine</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
